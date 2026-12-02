@@ -10,8 +10,6 @@ def count_words(text: str) -> int:
 text = input("Введите текст: ")
 print(f"Количество слов: {count_words(text)}")
 
-# не делала с использованием re, тк у меня он некорректно работает почему-то
-
 
 def count_words_clean(text: str) -> int:
     """функция подсчитывает слова, игнорируя пунктуацию"""
@@ -22,6 +20,8 @@ def count_words_clean(text: str) -> int:
         # isspace() возвращает True для пробелов
         if char.isalnum() or char.isspace():
             clean_text += char
+        else:
+            clean_text += " "  # Заменяем запятую на пробел!
 
     # теперь считаем слова в очищенном тексте
     return len(clean_text.split())

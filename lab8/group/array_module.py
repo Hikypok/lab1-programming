@@ -1,5 +1,8 @@
 def search(find, array):
     """ищет указанный элемент в массиве"""
+    # Краевой случай: если передан не список/кортеж
+    if not isinstance(array, (list, tuple)):
+        raise TypeError(f"Ожидается список или кортеж")
     # перебираем элементы массива вместе с их индексами
     for index, el in enumerate(array):
         if el == find:  # если текущий элемент равен искомому
@@ -9,6 +12,9 @@ def search(find, array):
 
 def sorting(array, reverse=False):
     """сортирует массив по заданному условию"""
+    # Краевой случай: проверка типа
+    if not isinstance(array, (list, tuple)):
+        raise TypeError(f"Ожидается список или кортеж")
     arr = array[:]  # создаём копию, чтобы не изменять исходный список
     for i in range(len(arr)):
         target_idx = i
@@ -27,6 +33,9 @@ def sorting(array, reverse=False):
 
 def filtration(array, parameter=None):
     """фильтрует массив по заданному условию"""
+    # Краевой случай: проверка типа
+    if not isinstance(array, (list, tuple)):
+        raise TypeError(f"Ожидается список или кортеж}")
     if parameter is None:
         # режим очистки: убираем все значения, приводимые к False
         return list(filter(None, array))
@@ -41,10 +50,8 @@ if __name__ == "__main__":
     # Проверка поиска
     print(f"Поиск 67: {search(67, test_data)}")
     print(f"Поиск 999: {search(999, test_data)}")
-
     # Проверка сортировки
     print(f"Сортировка: {sorting(test_data)}")
     print(f"Сортировка (reverse): {sorting(test_data, reverse=True)}")
-
     # Проверка фильтрации
     print(f"Четные: {filtration(test_data, lambda x: x % 2 == 0)}")

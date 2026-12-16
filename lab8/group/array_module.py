@@ -1,0 +1,34 @@
+def search(find, array):
+    """ищет указанный элемент в массиве"""
+    # перебираем элементы массива вместе с их индексами
+    for index, el in enumerate(array):
+        if el == find:  # если текущий элемент равен искомому
+            return f"Элемент {find} находится в списке {array}. Его индекс - {index}"
+    return f"Элемент {find} не найден в списке {array}"
+
+
+def sorting(array, reverse=False):
+    """сортирует массив по заданному условию"""
+    arr = array[:]  # создаём копию, чтобы не изменять исходный список
+    for i in range(len(arr)):
+        target_idx = i
+        for j in range(i + 1, len(arr)):
+            # меняем условие сравнения в зависимости от параметра reverse
+            if reverse:
+                if arr[j] > arr[target_idx]:
+                    target_idx = j
+            else:
+                if arr[j] < arr[target_idx]:
+                    target_idx = j
+        # обмен значений на текущей позиции с найденным целевым элементом
+        arr[i], arr[target_idx] = arr[target_idx], arr[i]
+    return arr
+
+
+def filtration(array, parameter=None):
+    """фильтрует массив по заданному условию"""
+    if parameter is None:
+        # режим очистки: убираем все значения, приводимые к False
+        return list(filter(None, array))
+    # режим фильтрации: оставляем только те элементы, для которых parameter(el) вернёт True
+    return list(filter(parameter, array))

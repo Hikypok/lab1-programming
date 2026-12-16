@@ -35,7 +35,7 @@ def filtration(array, parameter=None):
     """фильтрует массив по заданному условию"""
     # Краевой случай: проверка типа
     if not isinstance(array, (list, tuple)):
-        raise TypeError(f"Ожидается список или кортеж}")
+        raise TypeError(f"Ожидается список или кортеж")
     if parameter is None:
         # режим очистки: убираем все значения, приводимые к False
         return list(filter(None, array))

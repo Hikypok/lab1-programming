@@ -7,6 +7,7 @@ unique_ips = set(ips)
 sorted_ips = sorted(unique_ips, key=lambda ip: tuple(map(int, ip.split("."))))
 # ip.split(".") - разделяю по октетам
 # map(int, ip.split("."))) - делаю элементы типа int
+# tuple(map(int, ip.split(".")))) - и создаю кортеж
 print(f"Уникальные IP:")
 for ip in sorted_ips:
     print(ip)

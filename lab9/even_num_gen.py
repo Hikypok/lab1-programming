@@ -11,15 +11,12 @@ def chet_num(start, end):
 # запрос ввода и валидация введенного значения
 while True:
     try:
-        start_range = int(input("Введите начало диапазона:"))
-        end_range = int(input("Введите конец диапазона:"))
-        # Проверка на отрицательные числа
-        if start_range < 0 or end_range < 0:
-            print("Ошибка! Диапазон должен состоять из неотрицательных чисел.")
-        elif start_range >= end_range:
-            print("Ошибка! Начало должно быть меньше, чем конец.")
-        else:
+        start_range = int(input("Введите начало диапазона: "))
+        end_range = int(input("Введите конец диапазона: "))
+        if start_range < end_range:
             break
+        else:
+            print("Ошибка! Начало должно быть меньше, чем конец")
     except ValueError:
         print("Ошибка! Вы ввели не целое число. Попробуйте снова")
 
